@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simufy Portugal | Simulação de Alta Fidelidade</title>
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --card-bg: #161b22;
+            --text-main: #c9d1d9;
+            --text-muted: #8b949e;
+            --accent: #58a6ff;
+            --accent-hover: #79c0ff;
+            --border: #30363d;
+            --code-bg: #21262d;
+            --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 800px;
+            padding: 40px 20px;
+            width: 100%;
+        }
+
+        header {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 2em;
+            background-color: rgba(56, 139, 253, 0.15);
+            color: var(--accent);
+            font-size: 0.85em;
+            font-weight: 600;
+            border: 1px solid rgba(56, 139, 253, 0.4);
+            margin-bottom: 15px;
+            font-family: var(--font-mono);
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin: 0 0 10px 0;
+            letter-spacing: -0.5px;
+        }
+
+        h2 {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+            margin-top: 40px;
+            font-size: 1.5em;
+            color: var(--text-main);
+        }
+
+        p {
+            margin-bottom: 20px;
+            color: var(--text-muted);
+            font-size: 1.1em;
+        }
+
+        .tech-box {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+
+        .code-block {
+            background-color: var(--code-bg);
+            padding: 15px;
+            border-radius: 6px;
+            font-family: var(--font-mono);
+            font-size: 0.9em;
+            overflow-x: auto;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+
+        .key-value {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+            padding: 8px 0;
+        }
+        .key-value:last-child {
+            border-bottom: none;
+        }
+        .key { font-weight: bold; color: var(--text-main); }
+        .val { font-family: var(--font-mono); color: var(--accent); }
+
+        .cta-container {
+            margin-top: 50px;
+            text-align: center;
+            background: linear-gradient(180deg, var(--card-bg) 0%, var(--bg-color) 100%);
+            padding: 40px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #238636;
+            color: white;
+            padding: 12px 32px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 1.1em;
+            transition: background-color 0.2s;
+            border: 1px solid rgba(240, 246, 252, 0.1);
+        }
+
+        .btn:hover {
+            background-color: #2ea043;
+            text-decoration: none;
+        }
+
+        ul {
+            color: var(--text-muted);
+            list-style-position: inside;
+        }
+
+        footer {
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            font-size: 0.9em;
+            color: var(--text-muted);
+        }
+
+        /* Syntax highlighting simple simulation */
+        .token-keyword { color: #ff7b72; }
+        .token-string { color: #a5d6ff; }
+        .token-func { color: #d2a8ff; }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <span class="badge">v2.0 // SIMUFY PORTUGAL</span>
+            <h1>Hardware como Código: A Engenharia do Simracing</h1>
+            <p>Por que a latência zero e a telemetria precisa são os novos requisitos mínimos para a competição virtual.</p>
+        </header>
+
+        <article>
+            <p>No desenvolvimento de software, procuramos eficiência, rapidez e feedback imediato. No Simracing, a lógica é idêntica. A diferença entre um "jogo" e uma "simulação" reside na fidelidade dos dados transmitidos do motor de física para as mãos do utilizador.</p>
+
+            <p>A <strong>Simufy</strong> entra no mercado português não apenas como uma loja, mas como um repositório de hardware de alta performance para quem entende que milissegundos importam.</p>
+
+            <h2>1. O Fim da Latência Mecânica</h2>
+            <p>Sistemas antigos baseados em correias introduzem um "delay" mecânico e amortecem os detalhes de alta frequência (como a textura da pista). A arquitetura moderna exige <strong>Direct Drive (DD)</strong>.</p>
+            
+            <div class="tech-box">
+                <div class="code-block">
+                    <span class="token-keyword">const</span> wheelBase = {<br>
+                    &nbsp;&nbsp;type: <span class="token-string">"Direct Drive"</span>,<br>
+                    &nbsp;&nbsp;torque: <span class="token-string">"9Nm - 25Nm"</span>,<br>
+                    &nbsp;&nbsp;latency: <span class="token-string">"~1ms"</span>,<br>
+                    &nbsp;&nbsp;connection: <span class="token-string">"Direct Shaft Coupling"</span><br>
+                    };
+                </div>
+            </div>
+
+            <p>Ao eliminar as engrenagens intermédias, marcas como a <strong>Moza Racing</strong> e <strong>Simagic</strong> oferecem uma transmissão de dados 1:1. Se o carro perde tração na traseira no <em>Assetto Corsa</em>, as tuas mãos sentem-no no exato momento em que o código é processado.</p>
+
+            <h2>2. Modulação por Pressão (Load Cell)</h2>
+            <p>A memória muscular humana funciona melhor com pressão do que com deslocamento espacial. Pedais de entrada de gama usam potenciómetros (medição de distância). O hardware profissional utiliza Células de Carga (Load Cell).</p>
+
+            <ul>
+                <li><strong>Potenciómetro:</strong> Lê a posição do pedal (0-100%). Impreciso sob stress.</li>
+                <li><strong>Load Cell:</strong> Lê a força aplicada (ex: 60kg, 100kg). Consistência volta após volta.</li>
+            </ul>
+
+            <h2>3. Especificações do Ecossistema</h2>
+            <p>Para a comunidade Maker e Tech de Portugal, a modularidade é essencial. O ecossistema disponível na Simufy permite a integração total de componentes.</p>
+
+            <div class="tech-box">
+                <div class="key-value">
+                    <span class="key">Protocolo de Comunicação</span>
+                    <span class="val">USB / Wireless Alta Frequência</span>
+                </div>
+                <div class="key-value">
+                    <span class="key">Materiais de Construção</span>
+                    <span class="val">Alumínio de Aviação / Fibra de Carbono</span>
+                </div>
+                <div class="key-value">
+                    <span class="key">Compatibilidade</span>
+                    <span class="val">PC (Windows) / Suporte API Telemetria</span>
+                </div>
+                <div class="key-value">
+                    <span class="key">Logística</span>
+                    <span class="val">Envio 24h/48h (Península Ibérica)</span>
+                </div>
+            </div>
+
+            <div class="cta-container">
+                <h3>Upgrade Your Stack</h3>
+                <p>Acede ao catálogo completo de hardware, desde bases DD a cockpits de perfil de alumínio.</p>
+                <br>
+                <a href="https://simufy.com/pt" class="btn" target="_blank">Explorar Repositório Simufy →</a>
+            </div>
+        </article>
+
+        <footer>
+            <p>&copy; 2026 Simufy Portugal. All systems functional.</p>
+        </footer>
+    </div>
+
+</body>
+</html>
